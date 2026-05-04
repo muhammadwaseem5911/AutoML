@@ -7,7 +7,7 @@ from sklearn.metrics import (
     confusion_matrix, classification_report
 )
 
-# ── Supervised – Classification ───────────────────────────────────────────────
+
 from sklearn.linear_model import LogisticRegression, SGDClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import (
@@ -24,7 +24,7 @@ try:
 except Exception:
     _HAS_LGBM = False
 
-# ── Supervised – Regression ───────────────────────────────────────────────────
+
 from sklearn.linear_model import (
     LinearRegression, Ridge, Lasso, ElasticNet, HuberRegressor
 )
@@ -42,7 +42,7 @@ try:
 except Exception:
     _HAS_LGBM_REG = False
 
-# ── Unsupervised ──────────────────────────────────────────────────────────────
+
 from sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering, Birch
 from sklearn.mixture import GaussianMixture
 from sklearn.decomposition import PCA
@@ -96,44 +96,3 @@ CLUSTERERS = {
     "DBSCAN (eps=1.0)":         DBSCAN(eps=1.0, min_samples=5),
     "DBSCAN (eps=2.0)":         DBSCAN(eps=2.0, min_samples=5),
 }
-# import pandas as pd
-# from sklearn.model_selection import train_test_split
-# from sklearn.metrics import r2_score
-# from sklearn.ensemble import RandomForestRegressor
-# from sklearn.linear_model import LinearRegression
-
-# def train_models(df, target):
-
-#     X = df.drop(columns=[target])
-#     y = df[target]
-
-#     X = pd.get_dummies(X)
-
-#     X_train, X_test, y_train, y_test = train_test_split(
-#         X, y, test_size=0.2, random_state=42
-#     )
-
-#     models = {
-#         "Linear Regression": LinearRegression(),
-#         "Random Forest": RandomForestRegressor()
-#     }
-
-#     results = []
-
-#     for name, model in models.items():
-
-#         model.fit(X_train, y_train)
-#         pred = model.predict(X_test)
-
-#         score = r2_score(y_test, pred)
-
-#         results.append({
-#             "Model": name,
-#             "Score": score
-#         })
-
-#     leaderboard = pd.DataFrame(results).sort_values(
-#         by="Score", ascending=False
-#     )
-
-#     return leaderboard
